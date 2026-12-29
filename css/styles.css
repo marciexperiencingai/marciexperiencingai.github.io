@@ -1147,3 +1147,53 @@ header {
         margin-top: var(--header-height) !important;
     }
 } 
+
+/* Keep content clear of the fixed header (keep this block last) */
+.video-container {
+    margin-top: var(--header-height);
+}
+
+.werk-page .section-title {
+    margin-top: calc(var(--header-height) + 10px);
+}
+
+.werk-page .grid-container {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    /* The nav sits below the logo, so the header block ends at 126px */
+    :root {
+        --header-height: 126px;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    .about-container {
+        margin-top: calc(var(--header-height) + 20px);
+    }
+}
+
+@media (max-width: 480px) {
+    /* Stack label and value so the contact list fits narrow screens */
+    .contact-item {
+        flex-direction: column;
+    }
+
+    .contact-label {
+        width: auto;
+    }
+}
+
+/* Touch devices have no hover, so show the titles all the time */
+@media (hover: none) {
+    .overlay {
+        opacity: 1;
+    }
+
+    .overlay h3 {
+        transform: none;
+    }
+}
