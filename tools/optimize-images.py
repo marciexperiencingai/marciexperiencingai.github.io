@@ -23,6 +23,7 @@ EAGER = 2  # first row of a grid page loads at once, the rest when scrolled near
 
 SIZES_GRID = "(max-width: 768px) 100vw, 50vw"
 SIZES_FULL = "100vw"
+SIZES_COVER = "(max-width: 768px) 60vh, max(100vw, 178vh)"  # fills the screen height
 SIZES_BIG = "(max-width: 768px) 100vw, 67vw"
 SIZES_SMALL = "(max-width: 768px) 100vw, 34vw"
 SIZES_RELATED = "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
@@ -71,20 +72,22 @@ def main():
             if not os.path.isfile(src):
                 return tag
             still = "clip-still" in tag
-            if not still:
+            next_clip = "next-image" in tag
+            if not still and not next_clip:
                 count += 1
             about = "about-image" in tag
             related = 'class="related-videos"' in html[:match.start()]
             item = re.findall(r'class="grid-item([^"]*)"', html[:match.start()])
             size = item[-1] if item else ""
-            sizes = (SIZES_FULL if still or "size-full" in size
+            sizes = (SIZES_COVER if next_clip
+                     else SIZES_FULL if still or "size-full" in size
                      else SIZES_BIG if "size-big" in size
                      else SIZES_SMALL if "size-small" in size or "size-third" in size
                      else SIZES_ABOUT if about else SIZES_RELATED if related else SIZES_GRID)
             tag = re.sub(r'\s(?:data-src|src|srcset|sizes|loading|decoding|fetchpriority)="[^"]*"', "", tag)
             srcset = ", ".join(f"{path} {width}w" for path, width in variants(src))
             below_hero = 'class="hero"' in html
-            if not still and (related or below_hero or count > EAGER):
+            if not still and (next_clip or related or below_hero or count > EAGER):
                 extra = ' loading="lazy" decoding="async"'
             else:
                 extra = ' fetchpriority="high"'

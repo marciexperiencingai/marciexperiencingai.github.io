@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Commercials - Balázs Büki</title>
     <link rel="preload" href="fonts/league-gothic-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=1.3.0">
+    <link rel="stylesheet" href="css/styles.css?v=1.4.0">
     <meta name="description" content="Commercial work directed by Balázs Büki, including campaigns for Hell Energy and other major brands. Award-winning Hungarian commercial director.">
     <meta name="keywords" content="Balázs Büki, Balázs Máté Büki, Büki Balázs, Büki Balázs Máté, Hungarian director, commercial director, Hell Energy">
     <!-- Favicon -->
@@ -30,7 +30,17 @@
 
     <main>
         <section class="fade-in">
+            <div class="view-bar" role="group" aria-label="View">
+                <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+                <button type="button" data-view="list" aria-pressed="false">List</button>
+            </div>
             <div class="grid-container">
+                <script>
+                    // Keep the chosen view when coming back, before anything is painted
+                    try {
+                        if (sessionStorage.getItem('view') === 'list') document.currentScript.parentElement.classList.add('is-list');
+                    } catch (e) {}
+                </script>
                 <div class="grid-item slide-up">
                     <a href="commercial11.html">
                         <img src="images/commercial11.jpg" srcset="images/web/commercial11-640.webp 640w, images/web/commercial11-1024.webp 1024w" sizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high" alt="TELEKOM HU | Back To School">
@@ -157,6 +167,6 @@
         <p class="footer-monday"><a href="https://monnndayyy.com/" target="_blank" rel="noopener">Co-founder of MONDAY &#8599;</a></p>
     </footer>
 
-    <script src="js/script.js?v=1.2.0"></script>
+    <script src="js/script.js?v=1.3.0"></script>
 </body>
 </html> 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sztárban Sztár Promo - TV2 | Balázs Büki</title>
     <link rel="preload" href="fonts/league-gothic-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=1.3.0">
+    <link rel="stylesheet" href="css/styles.css?v=1.4.0">
     <meta name="description" content="Sztárban Sztár Promo - TV2 commercial, director of photography: Balázs Büki">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/favicon.png">
@@ -13,7 +13,7 @@
     <script src="https://player.vimeo.com/api/player.js"></script>
     <link rel="expect" href="#clip" blocking="render">
 </head>
-<body class="commercial-page">
+<body class="commercial-page clip-page" style="--clip-a: 102 87 69; --clip-b: 30 64 76">
     <header>
         <div class="logo">
             <a href="index.html">Balázs Büki</a>
@@ -109,7 +109,15 @@
         <p class="footer-monday"><a href="https://monnndayyy.com/" target="_blank" rel="noopener">Co-founder of MONDAY &#8599;</a></p>
     </footer>
 
-    <script src="js/script.js?v=1.2.0"></script>
+    <!-- next clip: written by tools/clip-pages.py -->
+    <a class="next-clip" href="commercial7.html">
+        <img src="images/uploads/unicum-dzsudlo.jpg" srcset="images/web/uploads-unicum-dzsudlo-640.webp 640w, images/web/uploads-unicum-dzsudlo-960.webp 960w, images/web/uploads-unicum-dzsudlo-1280.webp 1280w, images/web/uploads-unicum-dzsudlo-2048.webp 2048w" sizes="(max-width: 768px) 60vh, max(100vw, 178vh)" loading="lazy" decoding="async" class="next-image" alt="">
+        <span class="next-text"><span class="next-label">Next</span> <span class="overlay-title">Unicum x Dzsúdló</span></span>
+        <span class="next-progress"></span>
+    </a>
+    <!-- /next clip -->
+
+    <script src="js/script.js?v=1.3.0"></script>
     <script>
         // Initialize Vimeo player with the correct video ID and cache busting
         var options = {
