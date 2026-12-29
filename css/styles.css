@@ -1363,3 +1363,9 @@ body:not(.commercial-page) .meta-section {
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     }
 }
+
+@media (max-width: 768px) {
+    body:not(.commercial-page) .video-meta {
+        column-gap: 12px;
+    }
+}
