@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "bukibalazs",
+  "compatibility_date": "2026-12-17",
+  // Static site: the repository root is served as it is, minus .assetsignore.
+  "assets": {
+    "directory": "./",
+    // Keep the existing /about.html style addresses without redirects.
+    // With "none", "/" is mapped to index.html in _redirects.
+    "html_handling": "none"
+  }
+}
