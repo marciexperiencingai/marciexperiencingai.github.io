@@ -4,24 +4,24 @@ document.addEventListener('DOMContentLoaded', function() {
     transitionOverlay.className = 'page-transition';
     document.body.appendChild(transitionOverlay);
 
-    // Handle all navigation links
+    // Fade out before moving to another page of the site
     document.querySelectorAll('a[href]:not([target="_blank"])').forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const href = this.getAttribute('href');
-            
-            // Don't handle external links or anchor links
-            if (href.startsWith('http') || href.startsWith('#')) {
-                window.location.href = href;
-                return;
-            }
+            // Leave new-tab and new-window clicks to the browser
+            if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
 
-            // Show transition overlay
+            // Leave email, phone and external links to the browser
+            if (this.origin !== window.location.origin) return;
+
+            // Leave jumps within the current page to the browser
+            if (this.hash && this.pathname === window.location.pathname) return;
+
+            e.preventDefault();
             transitionOverlay.classList.add('active');
-            
+
             // Navigate after a short delay
             setTimeout(() => {
-                window.location.href = href;
+                window.location.href = this.href;
             }, 300);
         });
     });
