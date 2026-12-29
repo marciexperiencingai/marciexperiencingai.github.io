@@ -1187,13 +1187,110 @@ header {
     }
 }
 
-/* Touch devices have no hover, so show the titles all the time */
-@media (hover: none) {
-    .overlay {
+/* Grid titles are always visible: artist or brand above the title */
+.overlay {
+    opacity: 1;
+    padding: 48px 20px 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.overlay h3 {
+    margin: 0;
+    transform: none;
+    font-size: 0.95rem;
+    line-height: 1.35;
+}
+
+.overlay-artist,
+.overlay-title {
+    display: block;
+}
+
+.overlay-artist {
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+/* Contact link target, clear of the fixed header */
+#contact {
+    scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+.footer-links {
+    flex-wrap: wrap;
+}
+
+.footer-links .footer-email {
+    text-transform: none;
+}
+
+@media (max-width: 768px) {
+    .footer-links {
+        gap: 12px 20px;
+    }
+
+    .footer-links .footer-email {
+        order: -1;
+        flex-basis: 100%;
+        text-align: center;
+        font-size: 0.9rem;
         opacity: 1;
     }
 
-    .overlay h3 {
-        transform: none;
+    /* About and Contact sit beside the logo, the work categories below it */
+    nav ul {
+        overflow: visible;
+    }
+
+    nav li:nth-child(4),
+    nav li:nth-child(5) {
+        position: absolute;
+        top: -58px;
+        right: 15px;
+    }
+
+    nav li:nth-child(4) {
+        right: 95px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Five menu items need tighter spacing on tablets */
+@media (min-width: 769px) and (max-width: 960px) {
+    nav ul {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+    .logo a {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 360px) {
+    header .logo a {
+        font-size: 1rem;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 0.7rem;
+        letter-spacing: 0;
+    }
+
+    nav li:nth-child(4) {
+        right: 80px;
     }
 }
