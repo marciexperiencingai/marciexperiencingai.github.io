@@ -1294,3 +1294,72 @@ header {
         right: 80px;
     }
 }
+
+/* Credits: main crew first, the rest behind a "Full credits" button */
+body:not(.commercial-page) .video-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px 24px;
+    margin-bottom: 40px;
+}
+
+body:not(.commercial-page) .meta-section {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.meta-section p {
+    margin-bottom: 0;
+}
+
+.full-credits {
+    margin-bottom: 60px;
+}
+
+.full-credits summary {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+}
+
+.full-credits summary::-webkit-details-marker {
+    display: none;
+}
+
+.full-credits summary::after {
+    content: "+";
+    margin-left: 12px;
+}
+
+.full-credits[open] summary::after {
+    content: "\2212";
+}
+
+.full-credits summary:hover,
+.full-credits summary:focus-visible {
+    border-color: #ffffff;
+}
+
+.full-credits .video-meta {
+    margin: 32px 0 0;
+}
+
+.full-credits .special-thanks {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.related-videos .grid-container {
+    margin-top: 0;
+}
+
+@media (min-width: 769px) {
+    body:not(.commercial-page) .video-meta {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
