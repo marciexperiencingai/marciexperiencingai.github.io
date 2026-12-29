@@ -8,4 +8,4 @@ Allow: /css/
 Allow: /js/
 Disallow: /admin/
 Disallow: /private/
-Sitemap: https://www.balazsbuki.com/sitemap.xml 
+Sitemap: https://bukibalazs.com/sitemap.xml 
