@@ -1883,9 +1883,9 @@ header {
 /* ---------- Grid or list ---------- */
 .view-bar {
     display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 8px 20px;
+    align-items: center;
+    gap: 14px 32px;
+    padding: 28px 2rem 24px;
     margin-top: var(--header-height);
 }
 
@@ -1897,9 +1897,23 @@ header {
     margin-top: 0;
 }
 
-.view-bar button {
-    min-height: 44px;
-    padding: 0 12px;
+.view-bar .section-title {
+    margin: 0;
+    padding: 0;
+}
+
+.view-switch {
+    display: flex;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.view-switch button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 20px;
     border: 0;
     background: none;
     color: #fff;
@@ -1907,18 +1921,37 @@ header {
     font-size: 0.9rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    opacity: 0.6;
     cursor: pointer;
 }
 
-.view-bar button:hover {
-    opacity: 1;
+.view-switch svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
 }
 
-.view-bar button[aria-pressed="true"] {
-    opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: 5px;
+.view-switch button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.view-switch button[aria-pressed="true"] {
+    background: #fff;
+    color: #000;
+}
+
+@media (max-width: 768px) {
+    .view-bar {
+        justify-content: space-between;
+        gap: 12px;
+        padding: 20px 15px 18px;
+    }
+
+    .view-switch button {
+        gap: 8px;
+        padding: 0 12px;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
 }
 
 /* The preview is fixed to the window, so nothing around it may be transformed */
