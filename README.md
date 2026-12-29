@@ -72,7 +72,7 @@ To add your videos from Vimeo:
 1. Replace all placeholder images in the "images" folder with your own thumbnails
 2. Use high-quality images with a 16:9 aspect ratio for best results
 3. Add a profile photo named "about-profile.jpg" in the images folder for the about page
-4. Ensure the images are optimized for web (compressed without quality loss)
+4. Run `python3 tools/optimize-images.py` (needs `pip install pillow`). It makes smaller WebP versions in `images/web/` and updates the pages; the original JPGs stay as they are
 
 ### 4. Customize Content
 

@@ -26,17 +26,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Handle back/forward navigation
-    window.addEventListener('pageshow', function(event) {
-        if (event.persisted) {
-            // Page was loaded from back-forward cache
-            window.location.reload();
-        }
-    });
-
-    window.addEventListener('popstate', function(event) {
-        // Force refresh when using back button
-        window.location.reload();
+    // On back/forward the browser restores the page from memory: just clear the overlay
+    window.addEventListener('pageshow', function() {
+        transitionOverlay.classList.remove('active');
     });
 
     // Remove transition overlay on page load
